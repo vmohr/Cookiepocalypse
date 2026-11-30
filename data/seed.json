@@ -8462,6 +8462,78 @@
      "bookUrl": "https://sugarspunrun.com/sour-cream-cookies"
     }
    ]
+  },
+  {
+   "id": "2026-11-thumbprint-less-sweet",
+   "ingredientEdits": [
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 100,
+       "unit": "Grams",
+       "grams": 100
+      }
+     ]
+    },
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Honey"
+     },
+     "replaceWith": []
+    },
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Salt",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 4,
+       "unit": "Grams",
+       "grams": 4
+      }
+     ]
+    },
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Powdered Sugar"
+     },
+     "replaceWith": []
+    },
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Preserves"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 28,
+       "unit": "Grams",
+       "grams": 28
+      }
+     ]
+    }
+   ],
+   "methods": [
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "method": "## Wild cherry syrup (start the day before)\nprep: Day before: start the wild cherry syrup (make one batch for the whole plan; see notes)\nextract = macerate 24 h; strain; re-steep the bark in the warm water 1 h; strain; combine liquids <- Wild Cherry Bark + Vegetable Glycerin + Water + Warm Water\njuiced = add; top up with water to 30 ml per batch <- extract + Tart Cherry Juice\nsyrup = dissolve sugar cold; measure out 2 Tbsp per batch <- juiced + Granulated Sugar @syrup\n## Cherry phosphate jam\npreserves = low-sugar jam set with Pomona's pectin (per package for no-sugar jam): cook, crushing some fruit; cool <- Sour Cherries + Granulated Sugar @preserves + Lemon Juice\nreduced = simmer the syrup in a small pan to about half (~15 ml per batch) <- syrup\njam = warm the jam gently; stir in; cool completely so it re-sets <- preserves + reduced\nfilling = stir in off heat, a few drops at a time, tasting; stop when bright, not sharp; note the count <- jam + Acid Phosphate Solution\n## Cookies\nprep: Heat oven to 350°F; line sheets with parchment\ncreamed = cream until fluffy, 2 min <- Butter + Granulated Sugar @dough\nwet = beat in <- creamed + Egg Yolks + Cherry Extract + Almond Extract\ndry = whisk <- Flour + Freeze-Dried Cherry Powder + Baking Powder + Salt\ndough = mix on low just until combined; if it won't hold when rolled, add 1 tsp cold water <- wet + dry\nshaped = roll 1 in. balls (~19 g), press wells; chill on sheets while oven heats <- dough\nfill ~½ tsp each; bake 350°F 12–13 min until edges just set; cool on sheet 5 min <- shaped + filling",
+     "notes": "TIMING: start the syrup the day before (24 h maceration). Stir the reduced syrup and acid phosphate into the jam the day you fill.\nLESS SWEET (2026): no honey, dough sugar 100 g, salt 4 g, no powdered-sugar dusting. Jam is ~18% sugar (400 g sugar : 5 lb sour cherries) set with Pomona's pectin, so the filling is already tart; go easy on the phosphate.\nJAM CHECK: a spoonful on a frozen plate should hold its shape. If it runs, simmer the amount you need with 1 tsp cornstarch per ½ cup jam (slurried in a little juice) for 1 min before adding syrup and phosphate.\nWILD CHERRY SYRUP (Art of Drink, https://www.artofdrink.com/soda/cherry-phosphate): full recipe makes 12 fl oz from 1 oz bark, 1 fl oz glycerin, 4 fl oz water, 4 fl oz warm water (second steep), 4 fl oz cherry juice, 10 oz sugar. Per batch here is 1/12 (30 ml, reduced to ~15 ml). For 5 batches make ½ the recipe (~180 ml). Halve the syrup sugar for a sharper filling.\nACID PHOSPHATE: traditional ratio is ⅔ tsp per batch (1 tsp per 1½ oz syrup); MacSweetie's strength varies, so add drops to taste and record the count.\nDOUGH: built on your Jam Thumbprint proportions (yolk only, no added liquid, no baking soda) so the wells hold.",
+     "overwrite": true
+    }
+   ]
   }
  ],
  "sessions": [
