@@ -9069,6 +9069,106 @@
      "text": "LESS SWEET (for next year, untested): wafer sugar 170→130 g with 20 g of the cocoa swapped for black cocoa (darker, more bitter, Famous-wafer style); creme white chocolate 240→180 g with cocoa butter 55→70 g and milk powder 20→35 g for a milkier, less sugary egg-cream note. If the creme won't whip, it's warm: chill 5 min."
     }
    ]
+  },
+  {
+   "id": "2026-11-bw-less-sweet-2",
+   "ingredientEdits": [
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Chocolate, White",
+      "phase": "Vanilla"
+     },
+     "replaceWith": []
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Vanilla"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 55,
+       "unit": "Grams",
+       "grams": 55
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Salt",
+      "phase": "Vanilla"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 2,
+       "unit": "Grams",
+       "grams": 2
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Flour",
+      "phase": "Vanilla"
+     },
+     "replaceWith": [
+      {
+       "name": "Flour",
+       "amount": 130,
+       "unit": "Grams",
+       "grams": 130
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Dark Brown Sugar",
+      "phase": "Dark"
+     },
+     "replaceWith": [
+      {
+       "name": "Dark Brown Sugar",
+       "amount": 30,
+       "unit": "Grams",
+       "grams": 30
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Dark"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 35,
+       "unit": "Grams",
+       "grams": 35
+      }
+     ]
+    }
+   ],
+   "methodReplace": [
+    {
+     "from": "melted = melt; cool slightly <- Butter @vanilla",
+     "to": "melted = brown until nutty and the solids are deep amber; cool slightly <- Butter @vanilla"
+    }
+   ],
+   "notesAppend": [
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "text": "LESS SWEET, round 2 (untested): removed the unused white chocolate; vanilla dough granulated 75→55 g, salt 1.5→2 g, butter browned, flour 140→130 g (go back toward 140 if it's runny); chocolate dough dark brown 37.5→30 g, granulated 40→35 g. Use a 70–72% bittersweet."
+    }
+   ]
   }
  ],
  "sessions": [
