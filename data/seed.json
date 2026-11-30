@@ -8534,6 +8534,541 @@
      "overwrite": true
     }
    ]
+  },
+  {
+   "id": "2026-11-less-sweet-all",
+   "ingredientEdits": [
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Dark"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 40,
+       "unit": "Grams",
+       "grams": 40
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Salt",
+      "phase": "Dark"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 1.5,
+       "unit": "Grams",
+       "grams": 1.5
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Espresso Powder",
+      "phase": "Dark"
+     },
+     "replaceWith": [
+      {
+       "name": "Espresso Powder",
+       "amount": 1,
+       "unit": "Teaspoons",
+       "grams": 2.34
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Vanilla"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 75,
+       "unit": "Grams",
+       "grams": 75
+      }
+     ]
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "find": {
+      "name": "Salt",
+      "phase": "Vanilla"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 1.5,
+       "unit": "Grams",
+       "grams": 1.5
+      }
+     ]
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 60,
+       "unit": "Grams",
+       "grams": 60
+      }
+     ]
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "find": {
+      "name": "Salt",
+      "phase": "Dry"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 3,
+       "unit": "Grams",
+       "grams": 3
+      }
+     ]
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "find": {
+      "name": "Ground Cinnamon",
+      "phase": "Dry"
+     },
+     "replaceWith": [
+      {
+       "name": "Ground Cinnamon",
+       "amount": 4,
+       "unit": "Grams",
+       "grams": 4
+      }
+     ]
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "find": {
+      "name": "Acid Phosphate Solution",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Acid Phosphate Solution",
+       "amount": 1.5,
+       "unit": "Teaspoons",
+       "grams": 8.1
+      }
+     ]
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Coating"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 60,
+       "unit": "Grams",
+       "grams": 60
+      }
+     ]
+    },
+    {
+     "recipe": "Lime Rickey Drops",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 110,
+       "unit": "Grams",
+       "grams": 110
+      }
+     ]
+    },
+    {
+     "recipe": "Lime Rickey Drops",
+     "find": {
+      "name": "Salt",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 3.5,
+       "unit": "Grams",
+       "grams": 3.5
+      }
+     ]
+    },
+    {
+     "recipe": "Lime Rickey Drops",
+     "find": {
+      "name": "Powdered Sugar",
+      "phase": "Glaze"
+     },
+     "replaceWith": [
+      {
+       "name": "Powdered Sugar",
+       "amount": 60,
+       "unit": "Grams",
+       "grams": 60
+      }
+     ]
+    },
+    {
+     "recipe": "Lime Rickey Drops",
+     "find": {
+      "name": "Lime Juice",
+      "phase": "Glaze"
+     },
+     "replaceWith": [
+      {
+       "name": "Lime Juice",
+       "amount": 15,
+       "unit": "Milliliters",
+       "grams": 15
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Crust"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 50,
+       "unit": "Grams",
+       "grams": 50
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Dark Brown Sugar",
+      "phase": "Crust"
+     },
+     "replaceWith": [
+      {
+       "name": "Dark Brown Sugar",
+       "amount": 50,
+       "unit": "Grams",
+       "grams": 50
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Salt",
+      "phase": "Crust"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 4,
+       "unit": "Grams",
+       "grams": 4
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Dark Brown Sugar",
+      "phase": "Caramel"
+     },
+     "replaceWith": [
+      {
+       "name": "Dark Brown Sugar",
+       "amount": 75,
+       "unit": "Grams",
+       "grams": 75
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Caramel"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 225,
+       "unit": "Grams",
+       "grams": 225
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Butter",
+      "phase": "Caramel"
+     },
+     "replaceWith": [
+      {
+       "name": "Butter",
+       "amount": 85,
+       "unit": "Grams",
+       "grams": 85
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Salt",
+      "phase": "Caramel"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 4,
+       "unit": "Grams",
+       "grams": 4
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Glucose",
+      "phase": "Caramel"
+     },
+     "replaceWith": [
+      {
+       "name": "Glucose",
+       "amount": 260,
+       "unit": "Grams",
+       "grams": 260
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Heavy Cream",
+      "phase": "Caramel"
+     },
+     "replaceWith": [
+      {
+       "name": "Heavy Cream",
+       "amount": 360,
+       "unit": "Milliliters",
+       "grams": 356
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Chocolate, White",
+      "phase": "Top"
+     },
+     "replaceWith": [
+      {
+       "name": "Chocolate, White",
+       "amount": 60,
+       "unit": "Grams",
+       "grams": 60
+      }
+     ]
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "find": {
+      "name": "Flaky Sea Salt",
+      "phase": "Top"
+     },
+     "replaceWith": [
+      {
+       "name": "Flaky Sea Salt",
+       "amount": 1.5,
+       "unit": "Grams",
+       "grams": 1.5
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Granulated Sugar",
+      "phase": "Wafer"
+     },
+     "replaceWith": [
+      {
+       "name": "Granulated Sugar",
+       "amount": 130,
+       "unit": "Grams",
+       "grams": 130
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Dutch-Process Cocoa Powder",
+      "phase": "Wafer"
+     },
+     "replaceWith": [
+      {
+       "name": "Dutch-Process Cocoa Powder",
+       "amount": 25,
+       "unit": "Grams",
+       "grams": 25
+      },
+      {
+       "name": "Black Cocoa Powder",
+       "amount": 20,
+       "unit": "Grams",
+       "grams": 20
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Salt",
+      "phase": "Wafer"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 2.5,
+       "unit": "Grams",
+       "grams": 2.5
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Chocolate, White",
+      "phase": "Creme"
+     },
+     "replaceWith": [
+      {
+       "name": "Chocolate, White",
+       "amount": 180,
+       "unit": "Grams",
+       "grams": 180
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Cocoa Butter",
+      "phase": "Creme"
+     },
+     "replaceWith": [
+      {
+       "name": "Cocoa Butter",
+       "amount": 70,
+       "unit": "Grams",
+       "grams": 70
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Nonfat Milk Powder",
+      "phase": "Creme"
+     },
+     "replaceWith": [
+      {
+       "name": "Nonfat Milk Powder",
+       "amount": 35,
+       "unit": "Grams",
+       "grams": 35
+      }
+     ]
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Salt",
+      "phase": "Creme"
+     },
+     "replaceWith": [
+      {
+       "name": "Salt",
+       "amount": 1.5,
+       "unit": "Grams",
+       "grams": 1.5
+      }
+     ]
+    }
+   ],
+   "methodReplace": [
+    {
+     "from": "balls = roll 32 g balls; coat generously in the lime sugar",
+     "to": "balls = roll 32 g balls; roll lightly in the lime sugar"
+    },
+    {
+     "from": "dip tops; finish with zest; set 30 min",
+     "to": "drizzle thinly (or dip just the top edge); finish with zest; set 30 min"
+    },
+    {
+     "from": "spread ~2 mm thin over the caramel; sprinkle salt",
+     "to": "spread ~1 mm thin over the caramel (or drizzle); sprinkle salt"
+    },
+    {
+     "from": "dry = whisk <- Flour + Dutch-Process Cocoa Powder + Baking Soda + Salt @wafer",
+     "to": "dry = whisk <- Flour + Dutch-Process Cocoa Powder + Black Cocoa Powder + Baking Soda + Salt @wafer"
+    },
+    {
+     "from": "dryD = whisk <- Flour @dark + Dutch-Process Cocoa Powder + Malted Milk Powder @dark + Espresso Powder",
+     "to": "dryD = whisk <- Flour @dark + Dutch-Process Cocoa Powder + Malted Milk Powder @dark + Espresso Powder @dark"
+    }
+   ],
+   "notesAppend": [
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "text": "LESS SWEET (for next year, untested): granulated sugar 62.5→40 g (dark) and 127.5→75 g (vanilla); salt 0.5→1.5 g in each; espresso ½→1 tsp. Less sugar means a firmer vanilla dough: if it's stiff, drop its flour to ~120 g. Use a 70–72% bittersweet."
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "text": "LESS SWEET (for next year, untested): dough granulated 100→60 g; salt 2→3 g; cinnamon 3→4 g; acid phosphate 1→1½ tsp; coating sugar 100→60 g and roll lightly (the crackle still forms)."
+    },
+    {
+     "recipe": "Lime Rickey Drops",
+     "text": "LESS SWEET (for next year, untested): dough sugar 150→110 g; salt 3→3.5 g; glaze halved to 60 g powdered sugar + 15 ml lime juice but citric acid kept at 2 g, so it's half the sugar and twice as sour; drizzle instead of dip."
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "text": "LESS SWEET (for next year, untested): crust sugars 70+70→50+50 g; crust salt 3→4 g; caramel scaled to ¾ (thinner ~⅜ in layer) with extracts and star anise kept full strength and salt 2→4 g; white chocolate top 100→60 g, ~1 mm or drizzled."
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "text": "LESS SWEET (for next year, untested): wafer sugar 170→130 g with 20 g of the cocoa swapped for black cocoa (darker, more bitter, Famous-wafer style); creme white chocolate 240→180 g with cocoa butter 55→70 g and milk powder 20→35 g for a milkier, less sugary egg-cream note. If the creme won't whip, it's warm: chill 5 min."
+    }
+   ]
   }
  ],
  "sessions": [
