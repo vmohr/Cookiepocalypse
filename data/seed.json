@@ -9244,6 +9244,15 @@
      "text": "CHERRY POWDER (Dec 20): freeze-dried cherry powder 8→16 g with flour 270→262 g for more cherry and tartness. Sift it (it clumps). Bakes to dusty rose and edges brown a little faster. If the wells crack, add 1–2 tsp cold water."
     }
    ]
+  },
+  {
+   "id": "2026-12-thumbprint-ball-size",
+   "methodReplace": [
+    {
+     "from": "shaped = roll 1 in. balls (~19 g), press wells",
+     "to": "shaped = roll 1 in. balls (~16 g, a level 1 Tbsp scoop), press wells"
+    }
+   ]
   }
  ],
  "sessions": [
