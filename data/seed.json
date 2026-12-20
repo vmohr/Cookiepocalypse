@@ -9203,6 +9203,47 @@
      "overwrite": true
     }
    ]
+  },
+  {
+   "id": "2026-12-thumbprint-more-cherry-powder",
+   "ingredientEdits": [
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Freeze-Dried Cherry Powder",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Freeze-Dried Cherry Powder",
+       "amount": 16,
+       "unit": "Grams",
+       "grams": 16
+      }
+     ]
+    },
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "find": {
+      "name": "Flour",
+      "phase": "Dough"
+     },
+     "replaceWith": [
+      {
+       "name": "Flour",
+       "amount": 262,
+       "unit": "Grams",
+       "grams": 262
+      }
+     ]
+    }
+   ],
+   "notesAppend": [
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "text": "CHERRY POWDER (Dec 20): freeze-dried cherry powder 8→16 g with flour 270→262 g for more cherry and tartness. Sift it (it clumps). Bakes to dusty rose and edges brown a little faster. If the wells crack, add 1–2 tsp cold water."
+    }
+   ]
   }
  ],
  "sessions": [
