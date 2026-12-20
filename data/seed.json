@@ -9169,6 +9169,40 @@
      "text": "LESS SWEET, round 2 (untested): removed the unused white chocolate; vanilla dough granulated 75→55 g, salt 1.5→2 g, butter browned, flour 140→130 g (go back toward 140 if it's runny); chocolate dough dark brown 37.5→30 g, granulated 40→35 g. Use a 70–72% bittersweet."
     }
    ]
+  },
+  {
+   "id": "2026-12-egg-cream-softer-creme",
+   "ingredientEdits": [
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "find": {
+      "name": "Cocoa Butter",
+      "phase": "Creme"
+     },
+     "replaceWith": [
+      {
+       "name": "Cocoa Butter",
+       "amount": 50,
+       "unit": "Grams",
+       "grams": 50
+      },
+      {
+       "name": "Neutral Oil",
+       "amount": 15,
+       "unit": "Grams",
+       "grams": 15
+      }
+     ]
+    }
+   ],
+   "methods": [
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "method": "prep: Heat oven to 325°F; line sheets with parchment\ncreamed = cream until fluffy, 2 min <- Butter + Granulated Sugar\nwet = beat in until smooth <- creamed + Whole Milk + Vanilla Extract\ndry = whisk <- Flour + Dutch-Process Cocoa Powder + Black Cocoa Powder + Baking Soda + Salt @wafer\ndough = mix on low just until a dough forms <- wet + dry\nsheets = roll 1/16 in. between parchment; chill 30 min <- dough\nwafers = cut 2 in. rounds (48), re-roll scraps; bake 325°F ~14 min until dry and fully crisp; cool completely <- sheets\nprep: Wafers must be at room temperature (thaw frozen ones sealed, 30–45 min); pair by size, flat sides up\nmelted = melt over barely simmering water to ≤110°F; dry the bowl's outside <- Chocolate, White + Cocoa Butter + Neutral Oil\nsmooth = sift in; whisk smooth <- melted + Nonfat Milk Powder + Salt @creme\ncooled = cool, stirring often (or mixer on lowest speed), to 75–78°F, thick and setting at the edges <- smooth\nwhipped = whisk on medium-high until pale and fluffy with soft peaks, 3–5 min; check at 3 <- cooled\ncreme = fold in, a few strokes, just before piping (half the creme at a time for a double batch) <- whipped + Popping Candy (unflavored)\npipe ~16 g on 24 wafers, 4–6 at a time, topping each set right away; press the centers gently; set 15 min; store airtight <- wafers + creme",
+     "notes": "WAFERS: they crisp further as they cool; if any center flexes once cool, return to the oven 2–3 min. Frozen wafers: thaw sealed to room temp before opening; re-crisp soft ones at 300°F 3–4 min.\nCREME: water-free whipped white chocolate (cocoa butter, no water) so the popping candy keeps its pop and the wafers stay crisp. No extract in the creme: it can seize white chocolate.\nSOFTER SET (Dec 20 test): the all-cocoa-butter creme set almost on contact, so cocoa butter is 70→50 g with 15 g neutral oil (grapeseed, refined sunflower or refined coconut) and no seeding; the oil softens the cocoa butter so you get a few minutes to assemble, and it still firms inside the sandwich. Untested: if it's too soft at room temp, cut the oil to 10 g; if it still sets too fast, go to 20 g.\nWHIPPING: whisk attachment. Too warm/soupy → chill 5 min and re-whip. Stiff or grainy (overwhipped or too cold) → hair dryer on the bowl 5–10 s, beat on low. Stand mixer: make a double batch so the whisk reaches.\nPOPPING CANDY: fold in after whipping, never before (the whisk crushes it and it sinks in the liquid).\nSTORAGE: freeze airtight; thaw in the sealed container so condensation forms on the box, not the cookies.\nLESS SWEET (2026 revision): wafer sugar 170→130 g with 20 g black cocoa; creme white chocolate 240→180 g, milk powder 20→35 g.",
+     "overwrite": true
+    }
+   ]
   }
  ],
  "sessions": [
