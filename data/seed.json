@@ -9268,6 +9268,25 @@
      "text": "SYRUP REDUCTION (Dec 20 fix): the syrup is already about half sugar, so halving it would take it to candy stage. Reduce only to 220–225°F (about ¾ volume, maple-syrup thick)."
     }
    ]
+  },
+  {
+   "id": "2026-12-egg-cream-oil-cooling",
+   "methodReplace": [
+    {
+     "from": "melted = melt over barely simmering water to ≤110°F; dry the bowl's outside <- Chocolate, White + Cocoa Butter + Neutral Oil",
+     "to": "melted = hold back 10% of the white chocolate, chopped fine, to seed; melt the rest over barely simmering water to ≤110°F; dry the bowl's outside <- Chocolate, White + Cocoa Butter + Neutral Oil"
+    },
+    {
+     "from": "cooled = cool, stirring often (or mixer on lowest speed), to 75–78°F, thick and setting at the edges <- smooth",
+     "to": "cooled = stir in the held-back chocolate to seed; cool over an ice-water bath, mixer on low and scraping the sides, to ~68–72°F and pudding-thick (slow: the oil lowers the set point) <- smooth"
+    }
+   ],
+   "notesAppend": [
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "text": "FINAL (Dec 20–21): the oil version worked better (softer, easier to assemble) but cools much more slowly. Seed with 10% of the white chocolate and cool over ice to ~68–72°F before whipping. If it still won't thicken, grate in 15–20 g solid cocoa butter (per double batch)."
+    }
+   ]
   }
  ],
  "sessions": [
