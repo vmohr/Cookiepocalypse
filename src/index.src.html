@@ -63,7 +63,9 @@ textarea{width:100%;min-height:90px;resize:vertical}
 .btn.sm{padding:3px 8px;font-size:12px}
 .btn:disabled{opacity:.5;cursor:default}
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;background:var(--line);color:var(--muted)}
-.pill.red{background:var(--red-soft);color:var(--red)}.pill.green{background:var(--green-soft);color:var(--green)}.pill.gold{background:var(--gold-soft);color:#8a611c}
+.pill.red{background:var(--red-soft);color:var(--red)}
+details.season{border-top:1px solid var(--line);padding:8px 0}details.season summary{cursor:pointer}
+.balance .pill{margin:1px 0}.pill.green{background:var(--green-soft);color:var(--green)}.pill.gold{background:var(--gold-soft);color:#8a611c}
 .warn{background:var(--gold-soft);border:1px solid #ecd6a8;border-radius:8px;padding:8px 12px;color:#6b4c14;font-size:13px}
 .recipes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .rcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:left;width:100%}
@@ -442,7 +444,17 @@ function vPlan() {
   const totalBatches = rows.reduce((a, r) => a + (r.batches || 0), 0);
   const notIn = S.recipes.filter(r => !S.plan.some(p => key(p.recipe) === key(r.name)));
   const sorted = rows.map((r, i) => ({ ...r, i }));
+  const planned = rows.map(r => r.recipe).filter(Boolean);
+  const typeCount = {}; planned.forEach(r => { if (r.baseType) typeCount[r.baseType] = (typeCount[r.baseType] || 0) + 1; });
+  const dupTypes = Object.entries(typeCount).filter(([, n]) => n > 1).map(([t]) => t);
+  const untyped = planned.filter(r => !r.baseType).map(r => r.name);
+  const tagSet = [...new Set(planned.flatMap(r => r.tags || []))];
   return `
+  <div class="row" style="margin-bottom:12px;gap:10px">
+    <label class="small muted" style="font-weight:600">Season theme <input id="seasonTheme" value="${esc(S.theme || '')}" placeholder="e.g. Retro Soda Fountain" style="width:260px;margin-left:6px"></label>
+    <span class="grow"></span>
+    ${rows.length ? '<button class="btn" data-act="archiveSeason" title="Save this year to Past seasons and clear the plan">Archive season…</button>' : ''}
+  </div>
   <div class="stats">
     <div class="stat"><b>${fmt(units)}</b><span>cookie units (from <a href="#recipients">recipients</a>)</span></div>
     <div class="stat"><b>${rows.length}</b><span>recipes in the plan</span></div>
@@ -473,9 +485,26 @@ function vPlan() {
           <td class="n"><input class="num" style="width:64px" data-plan="${r.i}" data-f="bakeDay" value="${esc(r.item.bakeDay ?? '')}">${(() => { const ss = (S.sessions || []).find(x => x.n != null && x.n === num(r.item.bakeDay)); return ss ? `<div class="muted small" style="white-space:nowrap">${esc(fmtDay(ss.date))}</div>` : ''; })()}</td>
           <td><button class="btn ghost sm" data-unplan="${r.i}" title="Remove from plan">✕</button></td></tr>`;
       }).join('')}</tbody></table></div>
+      ${planned.length ? `<div class="balance small" style="margin-top:10px">
+        <b>Set balance:</b> ${Object.entries(typeCount).map(([t, n]) => `<span class="pill ${n > 1 ? 'gold' : ''}">${esc(t)}${n > 1 ? ' ×' + n : ''}</span>`).join(' ')}
+        ${dupTypes.length ? `<span class="muted"> · two of the same type: ${esc(dupTypes.join(', '))}</span>` : ''}
+        ${untyped.length ? `<span class="muted"> · no type yet: ${esc(untyped.join(', '))}</span>` : ''}
+        ${tagSet.length ? `<div style="margin-top:4px"><b>Tags:</b> ${tagSet.map(t => `<span class="pill gold">${esc(t)}</span>`).join(' ')}</div>` : ''}
+        ${planned.some(r => r.basedOn || r.proven) ? `<div style="margin-top:4px"><b>Built on:</b> ${planned.map(r => `${esc(r.name)} ← ${r.basedOn ? esc(r.basedOn) : r.proven ? 'proven as is' : '<span class="pill red">no proven base</span>'}`).join(' · ')}</div>` : ''}
+      </div>` : ''}
       <p class="muted small" style="margin-top:10px">Batches = ⌈cookies per unit × ${fmt(units)} units ÷ cookies per batch⌉, rounded up the same way as your sheet. Oven time = bake minutes per batch × batches. Time / batch shows prep · rest · bake minutes.</p>`
       : `<div class="empty">No recipes in the plan yet. Pick one above.</div>`}
-  </div>${vSessions()}`;
+  </div>${vSessions()}${vSeasons()}`;
+}
+function vSeasons() {
+  const ss = S.seasons || [];
+  if (!ss.length) return '';
+  return `<div class="card"><h2 style="font-size:20px;margin-bottom:8px">Past seasons</h2>
+    ${ss.map((se, i) => `<details class="season"><summary><b>${esc(se.name)}</b> <span class="muted small">${se.plan.length} cookies${se.units ? ' · ' + fmt(se.units) + ' units' : ''}${se.archivedAt ? ' · archived ' + esc(se.archivedAt) : ''}</span></summary>
+      <ul class="small" style="margin:8px 0 8px 18px">${se.plan.map(q => { const r = S.recipes.find(x => key(x.name) === key(q.recipe)); return `<li>${r ? `<a href="#recipes" data-open="${esc(q.recipe)}">${esc(q.recipe)}</a>` : esc(q.recipe)}${q.batches != null ? ` <span class="muted">· ${fmt(q.batches)} batches${q.cookies != null ? ', ' + fmt(q.cookies, 0) + ' cookies' : ''}</span>` : ''}${r?.baseType ? ` <span class="pill">${esc(r.baseType)}</span>` : ''}</li>`; }).join('')}</ul>
+      ${se.notes ? `<p class="small muted">${esc(se.notes)}</p>` : ''}
+      <div class="row"><button class="btn sm" data-act="restoreSeason" data-i="${i}">Restore as current plan</button><button class="btn ghost sm danger" data-act="delSeason" data-i="${i}">Delete</button></div>
+    </details>`).join('')}</div>`;
 }
 function fmtDay(iso) { if (!iso) return ''; const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
 function isoToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -557,11 +586,15 @@ function vRecipes() {
   }
   const q = key(ui.recipeSearch);
   const inPlan = new Set(S.plan.map(p => key(p.recipe)));
-  const list = S.recipes.filter(r => (!q || key(r.name).includes(q) || key(r.book).includes(q) || r.ingredients.some(i => key(i.name).includes(q))) && (!ui.planOnly || inPlan.has(key(r.name))))
+  const list = S.recipes.filter(r => (!q || key(r.name).includes(q) || key(r.book).includes(q) || key(r.basedOn).includes(q) || (r.tags || []).some(t => key(t).includes(q)) || r.ingredients.some(i => key(i.name).includes(q)))
+      && (!ui.planOnly || inPlan.has(key(r.name))) && (!ui.provenOnly || r.proven) && (!ui.baseFilter || r.baseType === ui.baseFilter))
     .sort((a, b) => a.name.localeCompare(b.name));
+  const types = BASE_TYPES.filter(t => S.recipes.some(r => r.baseType === t));
   return `<div class="row" style="margin-bottom:14px">
       <input id="rsearch" placeholder="Search recipes or ingredients…" value="${esc(ui.recipeSearch)}" style="width:280px">
       <label class="small"><input type="checkbox" id="planOnly" ${ui.planOnly ? 'checked' : ''}> In the plan only</label>
+      <label class="small"><input type="checkbox" id="provenOnly" ${ui.provenOnly ? 'checked' : ''}> Proven bases only</label>
+      <select id="baseFilter"><option value="">All types</option>${types.map(t => `<option ${t === ui.baseFilter ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
       <span class="grow"></span>
       <a class="btn" href="#data">Import recipes</a>
       <button class="btn primary" data-act="newRecipe">+ New recipe</button>
@@ -574,7 +607,11 @@ function vRecipes() {
       return `<button class="rcard ${inPlan.has(key(r.name)) ? 'inplan' : ''}" data-open="${esc(r.name)}">
         <h3>${esc(r.name)}</h3>
         <div class="small muted">${esc(r.book || 'No source')}${r.page && r.page !== 'N/A' ? ' · p.' + esc(r.page) : ''}</div>
+        ${r.basedOn ? `<div class="small muted">Based on ${esc(r.basedOn)}</div>` : ''}
         <div class="facts" style="margin:8px 0 0">
+          ${r.proven ? '<span class="pill green" title="Made it, trust it">✓ proven base</span>' : ''}
+          ${r.baseType ? `<span class="pill">${esc(r.baseType)}</span>` : ''}
+          ${(r.tags || []).map(t => `<span class="pill gold">${esc(t)}</span>`).join('')}
           <span class="pill">${r.ingredients.length} ingredients</span>
           ${r.cookiesPerBatch != null ? `<span class="pill">${esc(r.cookiesPerBatch)}/batch</span>` : ''}
           ${inPlan.has(key(r.name)) ? '<span class="pill green">in plan</span>' : ''}
@@ -593,6 +630,7 @@ function vRecipeEdit(r) {
       <button class="btn" data-act="exportOne" data-fmt="csv">Export CSV</button>
       <button class="btn" data-act="exportOne" data-fmt="json">Export JSON</button>
       <button class="btn" data-act="dupRecipe">Duplicate</button>
+      <button class="btn" data-act="fromBase" title="Start a new recipe that records this one as its base">New recipe from this base</button>
       <button class="btn ghost" data-act="delRecipe">Delete</button>
     </div>
     <div class="card">
@@ -609,6 +647,15 @@ function vRecipeEdit(r) {
         <label>Bake time per batch (min)<input type="number" step="any" data-r="${ri}" data-f="bakeMinutes" data-num value="${esc(r.bakeMinutes ?? '')}" title="Time in the oven"></label>
         <label>Total time per batch<input disabled value="${esc(fmtMinutes(totalMinutes(r)) || '—')}" style="background:#f6f1ea"></label>
       </div>
+    </div>
+    <div class="card">
+      <div class="kv">
+        <label title="A recipe you've made and trust, to build new cookies on">Proven base<span class="row" style="gap:6px;padding-top:6px"><input type="checkbox" data-r="${ri}" data-f="proven" ${r.proven ? 'checked' : ''}> <span class="small muted">I've made it and it works</span></span></label>
+        <label>Type<select data-r="${ri}" data-f="baseType"><option value="">—</option>${BASE_TYPES.map(t => `<option ${t === r.baseType ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+        <label>Based on<input list="dl-recipes" data-r="${ri}" data-f="basedOn" value="${esc(r.basedOn)}" placeholder="A recipe in your library">${r.basedOn && S.recipes.some(x => key(x.name) === key(r.basedOn)) ? `<a href="#recipes" class="small" data-open="${esc(r.basedOn)}">Open ${esc(r.basedOn)} →</a>` : ''}</label>
+        <label>Tags<input data-r="${ri}" data-f="tags" value="${esc((r.tags || []).join(', '))}" placeholder="e.g. chocolate, crowd-pleaser, nutty"></label>
+      </div>
+      ${(() => { const kids = S.recipes.filter(x => key(x.basedOn) === key(r.name)); return kids.length ? `<p class="small muted" style="margin-top:8px">Built on this: ${kids.map(x => `<a href="#recipes" data-open="${esc(x.name)}">${esc(x.name)}</a>`).join(', ')}</p>` : ''; })()}
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:8px"><h2 class="grow" style="font-size:18px">Ingredients <span class="muted small" style="font-family:Inter;text-transform:none">per batch · ${fmt(totalG, 0)} g total</span></h2>
@@ -856,7 +903,7 @@ function vData() {
       </div>
       <div class="card">
         <h2 style="font-size:18px;margin-bottom:6px">Start over</h2>
-        <div class="row"><button class="btn" data-act="reloadSeed">Reload data from the original sheet</button><button class="btn ghost" data-act="newSeason">New season (clear plan &amp; checkmarks)</button></div>
+        <div class="row"><button class="btn" data-act="reloadSeed">Reload data from the original sheet</button><button class="btn ghost" data-act="archiveSeason">Archive this season &amp; start a new one</button></div>
         <p class="muted small">Recipes and conversions are kept when you start a new season.</p>
       </div>
     </div></div>`;
@@ -965,6 +1012,11 @@ bake 350°F 10–12 min <- dough</pre>
   if (a === 'fillGrams') { let n = 0; rec().ingredients.forEach(i => { if (num(i.grams) == null) { const g = gramFor(S, i); if (g.grams != null) { i.grams = Math.round(g.grams * 10) / 10; n++; } } }); commit(); toast(n ? `Filled ${n} gram value${n > 1 ? 's' : ''}` : 'No matching conversions for the blanks'); }
   if (a === 'planAdd') { if (!S.plan.some(p => key(p.recipe) === key(d.name))) S.plan.push({ recipe: d.name, cookiesPerUnit: 6, bakeDay: '' }); commit(); toast('Added to plan with 6 cookies per unit'); }
   if (a === 'dupRecipe') { const r = rec(); let n = r.name + ' (copy)'; let k = 2; while (S.recipes.some(x => key(x.name) === key(n))) n = r.name + ' (copy ' + k++ + ')'; S.recipes.push(JSON.parse(JSON.stringify({ ...r, name: n }))); ui.recipe = n; commit(); }
+  if (a === 'fromBase') {
+    const r = rec(); let n = 'New ' + r.name; let k = 2; while (S.recipes.some(x => key(x.name) === key(n))) n = 'New ' + r.name + ' ' + k++;
+    const copy = JSON.parse(JSON.stringify({ ...r, name: n, proven: false, basedOn: r.name, book: 'Custom, based on ' + r.name, bookUrl: '', page: '' }));
+    S.recipes.push(copy); ui.recipe = n; commit(); toast('New recipe started from ' + r.name + '. Rename it and make it yours.');
+  }
   if (a === 'delRecipe') { const r = rec(); confirmBox('Delete recipe?', `“${esc(r.name)}” will be removed${S.plan.some(p => key(p.recipe) === key(r.name)) ? ' and taken out of the plan' : ''}. Export it first if you might want it back.`, 'Delete', () => { S.recipes.splice(S.recipes.indexOf(r), 1); S.plan = S.plan.filter(p => key(p.recipe) !== key(r.name)); ui.recipe = null; commit(); }); }
   if (a === 'exportOne') { const r = rec(); d.fmt === 'csv' ? offerDownload(slug(r.name) + '.csv', recipesToCSV([r])) : offerDownload(slug(r.name) + '.json', JSON.stringify(r, null, 2)); }
   if (a === 'exportAll') offerDownload(`cookiepocalypse-backup-${today()}.json`, JSON.stringify(S, null, 1));
@@ -988,7 +1040,19 @@ bake 350°F 10–12 min <- dough</pre>
   if (a === 'reloadSeed') confirmBox('Reload from the original sheet?', 'This replaces everything here with the data imported from your Cookiepocalypse 2024 sheet. Export a backup first if you’ve made changes.', 'Reload', async () => {
     const seed = await fetchSeed(); if (seed) { S = withPatches(seed); commit(); toast('Reloaded'); } else toast('Couldn’t reach the starter data');
   });
-  if (a === 'newSeason') confirmBox('Start a new season?', 'Clears the recipe plan, shopping checkmarks and the baking plan. Recipes, recipients and conversions stay.', 'Clear plan', () => { S.plan = []; S.purchased = {}; S.sessions = []; commit(); });
+  if (a === 'newSeason' || a === 'archiveSeason') {
+    const def = (S.theme ? S.theme + ' ' : '') + (S.sessions?.[0]?.date?.slice(0, 4) || new Date().getFullYear());
+    modal(`<h3>Archive this season</h3><p class="small muted">Saves the plan, baking sessions and recipients under Past seasons, then clears the plan, sessions and shopping checkmarks for next year. Recipes, recipients and conversions stay.</p>
+      <label class="small">Name<input id="seasonName" value="${esc(def)}" style="width:100%"></label>
+      <label class="small" style="display:block;margin-top:8px">Notes for next time<textarea id="seasonNotes" placeholder="What worked, what to change, final counts…"></textarea></label>
+      <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-x>Cancel</button><button class="btn primary" data-ok>Archive</button></div>`,
+      (m, close) => { m.querySelector('[data-x]').onclick = close; m.querySelector('[data-ok]').onclick = () => { const n = m.querySelector('#seasonName').value.trim() || def; archiveSeason(S, n, m.querySelector('#seasonNotes').value); close(); commit(); toast('Archived “' + n + '”. The plan is clear for next season.'); }; });
+  }
+  if (a === 'restoreSeason') {
+    const se = S.seasons[+d.i];
+    confirmBox('Restore this season?', `Puts “${esc(se.name)}” back as the current plan.${S.plan.length ? ' The current plan is archived first.' : ''}`, 'Restore', () => { restoreSeason(S, +d.i); commit(); });
+  }
+  if (a === 'delSeason') { const se = S.seasons[+d.i]; confirmBox('Delete this archived season?', `“${esc(se.name)}” and its plan snapshot will be removed. Recipes are not affected.`, 'Delete', () => { S.seasons.splice(+d.i, 1); commit(); }); }
 });
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
@@ -1003,7 +1067,9 @@ document.addEventListener('change', e => {
       if (S.recipes.some(x => x !== r && key(x.name) === key(nv))) { t.value = r.name; return toast('Another recipe already has that name'); }
       S.plan.forEach(p => { if (key(p.recipe) === key(r.name)) p.recipe = nv; });
       r.name = nv; ui.recipe = nv;
-    } else r[d.f] = d.num != null ? val : t.value;
+    } else if (d.f === 'proven') r.proven = t.checked;
+    else if (d.f === 'tags') r.tags = t.value.split(',').map(x => x.trim()).filter(Boolean);
+    else r[d.f] = d.num != null ? val : t.value;
     return commit();
   }
   if (d.ing != null) {
@@ -1027,6 +1093,9 @@ document.addEventListener('change', e => {
   if (d.task) { const [si, ti] = d.task.split(':').map(Number); const x = S.sessions?.[si]?.tasks?.[ti]; if (x) { x.done = t.checked; return commit(); } return; }
   if (d.purch) { if (t.checked) S.purchased[d.purch] = true; else delete S.purchased[d.purch]; return commit(); }
   if (t.id === 'planOnly') { ui.planOnly = t.checked; return render(); }
+  if (t.id === 'provenOnly') { ui.provenOnly = t.checked; return render(); }
+  if (t.id === 'baseFilter') { ui.baseFilter = t.value; return render(); }
+  if (t.id === 'seasonTheme') { S.theme = t.value.trim(); return commit({ render: false }); }
   if (t.id === 'hidePurch') { ui.hidePurchased = t.checked; return render(); }
   if (['cvAmt', 'cvUnit', 'cvName'].includes(t.id)) { ui.conv = { amount: $('#cvAmt').value, unit: $('#cvUnit').value, name: $('#cvName').value }; return render(); }
 });

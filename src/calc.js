@@ -225,8 +225,13 @@ function applyPatch(state, p) {
   }
   for (const rf of p.recipeFields || []) {
     const r = state.recipes.find(x => key(x.name) === key(rf.recipe));
-    if (r) for (const f of ['book', 'bookUrl', 'page', 'refrigerate', 'ovenTemp']) if (rf[f] != null) r[f] = rf[f];
+    if (r) for (const f of ['book', 'bookUrl', 'page', 'refrigerate', 'ovenTemp', 'proven', 'baseType', 'basedOn', 'tags']) if (rf[f] != null) r[f] = rf[f];
   }
+  for (const se of p.seasonsAdd || []) {
+    state.seasons = state.seasons || [];
+    if (!state.seasons.some(x => x.name === se.name)) state.seasons.push(JSON.parse(JSON.stringify(se)));
+  }
+  if (p.theme != null && !state.theme) state.theme = p.theme;
   for (const mt of p.methods || []) { const r = state.recipes.find(x => key(x.name) === key(mt.recipe)); if (r) { if (!r.method || mt.overwrite) r.method = mt.method; if (mt.notes != null) r.notes = mt.notes; } }
   if (p.setPlan) {
     const prev = new Map(state.plan.map(x => [key(x.recipe), x]));
@@ -413,6 +418,28 @@ function recipesFromCSV(text) {
   }
   return [...byName.values()];
 }
+const BASE_TYPES = ['Drop', 'Crinkle', 'Sable / slice-and-bake', 'Shortbread', 'Thumbprint / filled', 'Sandwich', 'Bar', 'Brownie cookie', 'Spritz / piped', 'Biscotti', 'Cracker', 'Rolled / cut-out', 'Lace / tuile', 'Molded', 'Confection', 'Other'];
+// Snapshot the current plan as a past season and clear it for the next one. Recipes, recipients and conversions stay.
+function archiveSeason(state, name, notes) {
+  const rows = planRows(state);
+  state.seasons = state.seasons || [];
+  state.seasons.push({
+    name: String(name || state.theme || 'Season'), theme: state.theme || '', archivedAt: new Date().toISOString().slice(0, 10), notes: String(notes || ''),
+    plan: rows.map(r => ({ recipe: r.item.recipe, cookiesPerUnit: r.item.cookiesPerUnit, bakeDay: r.item.bakeDay, batches: r.batches ?? null, cookies: r.cookies ?? null })),
+    units: totalUnits(state), sessions: JSON.parse(JSON.stringify(state.sessions || [])), people: JSON.parse(JSON.stringify(state.people || [])),
+  });
+  state.plan = []; state.sessions = []; state.purchased = {}; state.theme = '';
+  return state;
+}
+// Bring an archived season's plan back (the current plan is archived first if it has anything in it).
+function restoreSeason(state, idx) {
+  const se = (state.seasons || [])[idx]; if (!se) return state;
+  if ((state.plan || []).length) archiveSeason(state, (state.theme || 'Unsaved plan') + ' (before restore)');
+  state.seasons.splice(state.seasons.indexOf(se), 1);
+  state.plan = se.plan.map(q => ({ recipe: q.recipe, cookiesPerUnit: q.cookiesPerUnit, bakeDay: q.bakeDay ?? '' }));
+  state.sessions = JSON.parse(JSON.stringify(se.sessions || [])); state.theme = se.theme || se.name; state.purchased = {};
+  return state;
+}
 function normalizeRecipe(r) {
   if (!r || typeof r !== 'object' || !String(r.name || '').trim()) throw new Error('Each recipe needs a "name".');
   return {
@@ -421,6 +448,9 @@ function normalizeRecipe(r) {
     prepMinutes: num(r.prepMinutes), restMinutes: num(r.restMinutes),
     notes: String(r.notes ?? ''),
     method: String(r.method ?? ''),
+    // Library fields: a proven base is a recipe you've made and trust; new recipes point back to the base they grew from.
+    proven: !!r.proven, baseType: String(r.baseType ?? ''), basedOn: String(r.basedOn ?? ''),
+    tags: (Array.isArray(r.tags) ? r.tags : String(r.tags ?? '').split(',')).map(t => String(t).trim()).filter(Boolean),
     ingredients: (Array.isArray(r.ingredients) ? r.ingredients : []).filter(i => i && String(i.name || '').trim()).map(i => {
       const o = { name: String(i.name).trim(), amount: num(i.amount) ?? 0, unit: String(i.unit ?? '').trim() };
       if (num(i.grams) != null) o.grams = num(i.grams);
@@ -435,6 +465,13 @@ function normalizeState(s) {
     version: 1,
     seedVersion: num(s.seedVersion) || 1,
     title: String(s.title || 'Cookie Plan'),
+    theme: String(s.theme ?? ''),
+    // Past seasons: a snapshot of each year's plan, baking sessions and recipients, so the library keeps its history.
+    seasons: arr(s.seasons).filter(x => x && x.name).map(x => ({
+      name: String(x.name), theme: String(x.theme ?? ''), archivedAt: String(x.archivedAt ?? ''), notes: String(x.notes ?? ''),
+      plan: arr(x.plan).filter(q => q && q.recipe).map(q => ({ recipe: String(q.recipe), cookiesPerUnit: num(q.cookiesPerUnit), bakeDay: q.bakeDay ?? '', batches: num(q.batches), cookies: num(q.cookies) })),
+      units: num(x.units), sessions: arr(x.sessions), people: arr(x.people),
+    })),
     recipes: arr(s.recipes).map(normalizeRecipe),
     plan: arr(s.plan).filter(p => p && p.recipe).map(p => ({ recipe: String(p.recipe), cookiesPerUnit: num(p.cookiesPerUnit), bakeDay: p.bakeDay == null ? '' : p.bakeDay })),
     gramConversions: arr(s.gramConversions).filter(c => c && c.ingredient).map(c => ({ ingredient: String(c.ingredient), unit: String(c.unit ?? ''), grams: num(c.grams) })),
@@ -487,7 +524,7 @@ function dryMixes(recipe) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { isDryIngredient, dryMixes, totalMinutes, fmtMinutes, totalUnits, planRows, shoppingList, kosherTsp, applyPatch, measureFor, syncIngredient, parseMethod, gramFor, recipesToCSV, recipesFromCSV, normalizeState, normalizeRecipe, key };
+if (typeof module !== 'undefined') module.exports = { isDryIngredient, dryMixes, totalMinutes, fmtMinutes, totalUnits, planRows, shoppingList, kosherTsp, applyPatch, measureFor, syncIngredient, parseMethod, gramFor, recipesToCSV, recipesFromCSV, normalizeState, normalizeRecipe, key, BASE_TYPES, archiveSeason, restoreSeason };
 
 // ---- Conversion checks ----
 const UNIT = (() => {

@@ -9287,6 +9287,392 @@
      "text": "FINAL (Dec 20–21): the oil version worked better (softer, easier to assemble) but cools much more slowly. Seed with 10% of the white chocolate and cool over ice to ~68–72°F before whipping. If it still won't thicken, grate in 15–20 g solid cocoa butter (per double batch)."
     }
    ]
+  },
+  {
+   "id": "2026-12-library-and-seasons",
+   "recipeFields": [
+    {
+     "recipe": "Black Pepper Strawberry Biscotti",
+     "baseType": "Biscotti",
+     "tags": [
+      "fruity",
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Blueberry Corn Maple",
+     "baseType": "Drop",
+     "tags": [
+      "fruity"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Caramelized White Chocolate-Cranberry Blondie",
+     "baseType": "Bar",
+     "tags": [
+      "fruity",
+      "caramel"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Chocolate Chocolate Cookies",
+     "baseType": "Drop",
+     "tags": [
+      "chocolate",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Chocolate Chunkers",
+     "baseType": "Drop",
+     "tags": [
+      "chocolate",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Chocolate Malted Whopper Drops",
+     "baseType": "Drop",
+     "tags": [
+      "chocolate",
+      "malt",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Chocolate Peppermint Sables",
+     "baseType": "Sable / slice-and-bake",
+     "tags": [
+      "chocolate",
+      "mint"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Coconut Lime Sables",
+     "baseType": "Sable / slice-and-bake",
+     "tags": [
+      "citrus",
+      "coconut"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Coconut Scotchies",
+     "baseType": "Drop",
+     "tags": [
+      "coconut",
+      "caramel"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Coffee Cardamom",
+     "baseType": "Sable / slice-and-bake",
+     "tags": [
+      "coffee",
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Cornflake Chocolate Chip Marshmallow",
+     "baseType": "Drop",
+     "tags": [
+      "chocolate",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Dinosaur Crackers",
+     "baseType": "Cracker",
+     "tags": [
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Earl Grey Sandwiches",
+     "baseType": "Sandwich",
+     "tags": [
+      "tea"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Falernum Lime Bars",
+     "baseType": "Bar",
+     "tags": [
+      "citrus",
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Falernum Spritz Cookies",
+     "baseType": "Spritz / piped",
+     "tags": [
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Fruity Pebble Marshmallow",
+     "baseType": "Drop",
+     "tags": [
+      "fruity",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Gingerbread Dinos",
+     "baseType": "Rolled / cut-out",
+     "tags": [
+      "spiced",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Holiday Milky Way",
+     "baseType": "Confection",
+     "tags": [
+      "chocolate",
+      "caramel",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Jam Thumbprint Cookies",
+     "baseType": "Thumbprint / filled",
+     "tags": [
+      "fruity",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Joe Froggers",
+     "baseType": "Rolled / cut-out",
+     "tags": [
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Mango Cashew Vanilla Sables",
+     "baseType": "Sable / slice-and-bake",
+     "tags": [
+      "fruity",
+      "nutty"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Maple Star Anise",
+     "baseType": "Sable / slice-and-bake",
+     "tags": [
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Midnight Crackles w/ Peppermint Frosting",
+     "baseType": "Crinkle",
+     "tags": [
+      "chocolate",
+      "mint"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Nutter Butters",
+     "baseType": "Sandwich",
+     "tags": [
+      "peanut butter",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Peanut Butter (dip in chocolate)",
+     "baseType": "Drop",
+     "tags": [
+      "peanut butter",
+      "chocolate",
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Pecan Lace Cookies",
+     "baseType": "Lace / tuile",
+     "tags": [
+      "nutty"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Peppermint Bark Truffles",
+     "baseType": "Confection",
+     "tags": [
+      "chocolate",
+      "mint"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Shortbread",
+     "baseType": "Shortbread",
+     "tags": [
+      "crowd-pleaser"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Springerles",
+     "baseType": "Molded",
+     "tags": [
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Spruce Tip + Orange Shortbread",
+     "baseType": "Shortbread",
+     "tags": [
+      "citrus",
+      "herbal"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Tepache Linzer Tart",
+     "baseType": "Bar",
+     "tags": [
+      "fruity",
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Black & White Malted Brownie Cookies",
+     "baseType": "Brownie cookie",
+     "tags": [
+      "chocolate",
+      "malt"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Coca-Cola Molasses Crinkle Cookies",
+     "baseType": "Crinkle",
+     "tags": [
+      "spiced"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Cherry Phosphate Shortbread Thumbprints",
+     "baseType": "Thumbprint / filled",
+     "tags": [
+      "fruity"
+     ],
+     "proven": true,
+     "basedOn": "Jam Thumbprint Cookies"
+    },
+    {
+     "recipe": "Orange Creamsicle Drops",
+     "baseType": "Drop",
+     "tags": [
+      "citrus"
+     ],
+     "proven": false
+    },
+    {
+     "recipe": "Egg Cream Pop Rock Wafer Sandwiches",
+     "baseType": "Sandwich",
+     "tags": [
+      "chocolate"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Root Beer Float Millionaire's Bars",
+     "baseType": "Bar",
+     "tags": [
+      "caramel"
+     ],
+     "proven": true
+    },
+    {
+     "recipe": "Lime Rickey Drops",
+     "baseType": "Drop",
+     "tags": [
+      "citrus"
+     ],
+     "proven": true
+    }
+   ],
+   "theme": "Retro Soda Fountain",
+   "seasonsAdd": [
+    {
+     "name": "Cookiepocalypse 2024",
+     "theme": "",
+     "archivedAt": "",
+     "notes": "From the Cookiepocalypse 2024 sheet.",
+     "units": 12.5,
+     "plan": [
+      {
+       "recipe": "Fruity Pebble Marshmallow",
+       "cookiesPerUnit": 6,
+       "batches": 7,
+       "cookies": 84
+      },
+      {
+       "recipe": "Spruce Tip + Orange Shortbread",
+       "cookiesPerUnit": 6,
+       "batches": 5,
+       "cookies": 80
+      },
+      {
+       "recipe": "Earl Grey Sandwiches",
+       "cookiesPerUnit": 12,
+       "batches": 5,
+       "cookies": 180
+      },
+      {
+       "recipe": "Tepache Linzer Tart",
+       "cookiesPerUnit": 6,
+       "batches": 5,
+       "cookies": 75
+      },
+      {
+       "recipe": "Blueberry Corn Maple",
+       "cookiesPerUnit": 6,
+       "batches": 8,
+       "cookies": 80
+      },
+      {
+       "recipe": "Black Pepper Strawberry Biscotti",
+       "cookiesPerUnit": 6,
+       "batches": 5,
+       "cookies": 90
+      }
+     ],
+     "sessions": [],
+     "people": []
+    }
+   ]
   }
  ],
  "sessions": [
